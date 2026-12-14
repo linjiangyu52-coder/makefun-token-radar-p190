@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dormant Giants — Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div>
+      <h1>Dormant Giants</h1>
+      <p class="sub">Token launch radar · value bands, confidence grades &amp; farm-cost scores</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="method">
+  <div><b>Pool</b><span id="m-pool">—</span></div>
+  <div><b>Price</b><span>category mcap/TVL multiple of token-bearing peers, shrunk to the global median when a category is thin</span></div>
+  <div><b>Band</b><span>category interquartile range — the honest spread, not a point estimate dressed as fact</span></div>
+  <div><b>Adjust</b><span>size dampening for giants · 7-day momentum (tanh-capped) · maturity · chain breadth</span></div>
+  <div><b>Farm score</b><span>value density + momentum + breadth − crowding: where an hour of farming buys the most expected value</span></div>
+</section>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="Search protocol, category or chain…" aria-label="Search">
+  <select id="cat" aria-label="Category"></select>
+  <select id="conf" aria-label="Confidence">
+    <option value="">Any confidence</option><option value="A">A — deep comps</option>
+    <option value="B">B — fair comps</option><option value="C">C — thin comps</option>
+  </select>
+  <select id="sort" aria-label="Sort">
+    <option value="rank">Sort: implied value</option>
+    <option value="farm">Sort: farm score</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="mom">Sort: 7d momentum</option>
+    <option value="density">Sort: value density</option>
+  </select>
+  <label class="toggle"><input type="checkbox" id="watchOnly"> Watchlist only (≥ $50M)</label>
+  <span class="count" id="count"></span>
+</section>
+
+<main class="layout">
+  <section class="board">
+    <table>
+      <thead><tr>
+        <th class="num">#</th><th>Protocol</th><th>Category</th><th class="num">TVL</th>
+        <th class="num">7d</th><th class="bandcol">Implied value · band</th>
+        <th class="num">×TVL</th><th>Conf.</th><th class="num">Farm</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="foot" id="foot"></p>
+  </section>
+  <aside class="detail" id="detail" aria-live="polite"></aside>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
